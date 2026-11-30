@@ -1,5 +1,0 @@
-node_modules/
-.dev.vars
-.wrangler/
-data/maps/
-data/packet/
