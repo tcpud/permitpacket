@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permit Application Packet | Tahoe City Public Utility District</title>
+<style>
+  :root {
+    --lake: #15435C;
+    --lake-deep: #0E2F41;
+    --granite: #4A4F52;
+    --paper: #F6F4EF;
+    --moss: #5C7A5E;
+    --amber: #C98B3B;
+    --line: #D8D4C8;
+    --white: #FFFFFF;
+    --error: #A23E2E;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--lake-deep);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 64px;
+  }
+
+  header { width: 100%; max-width: 560px; text-align: center; margin-bottom: 28px; }
+
+  .eyebrow {
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--moss); font-weight: 700; margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: clamp(26px, 5vw, 32px); font-weight: 800;
+    letter-spacing: -0.01em; margin: 0 0 8px; color: var(--lake-deep);
+  }
+
+  .subtitle { color: var(--granite); font-size: 16px; margin: 0; }
+
+  .notice {
+    width: 100%; max-width: 560px; margin: 0 0 16px;
+    font-size: 13px; color: var(--granite); background: #EFECE3;
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px;
+  }
+
+  main { width: 100%; max-width: 560px; }
+
+  .card {
+    background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+    padding: 28px 24px; box-shadow: 0 1px 3px rgba(14, 47, 65, 0.06);
+  }
+
+  label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+
+  .field-hint { font-size: 13px; color: var(--granite); margin: -2px 0 12px; }
+
+  input[type="text"], input[type="email"] {
+    width: 100%; font-size: 17px; padding: 14px 16px;
+    border: 2px solid var(--line); border-radius: 10px;
+    background: var(--paper); color: var(--lake-deep);
+  }
+
+  input[type="text"]:focus, input[type="email"]:focus { border-color: var(--lake); outline: 2px solid var(--lake); outline-offset: 1px; }
+
+  button, .dl {
+    display: block; width: 100%; margin-top: 16px; padding: 15px 20px;
+    font-size: 17px; font-weight: 700; text-align: center; text-decoration: none;
+    color: var(--white); background: var(--lake); border: none; border-radius: 10px;
+    cursor: pointer; transition: background 0.15s ease;
+  }
+
+  button:hover, .dl:hover { background: var(--lake-deep); }
+  button:focus-visible, .dl:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  button:disabled { background: var(--line); color: var(--granite); cursor: not-allowed; }
+
+  .dl.secondary { background: var(--white); color: var(--lake); border: 2px solid var(--lake); }
+  .dl.secondary:hover { background: var(--paper); }
+
+  .dl small { display: block; font-weight: 400; font-size: 13px; opacity: 0.85; }
+
+  #result { margin-top: 24px; }
+
+  .result-panel { border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+
+  .result-address {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--granite); font-weight: 700; margin: 0 0 4px;
+  }
+
+  .result-title { font-size: 20px; font-weight: 800; margin: 0 0 4px; }
+
+  .status-note {
+    font-size: 13px; color: var(--granite); background: var(--paper);
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 16px 0 0;
+  }
+
+  .status-note a, footer a { color: var(--lake); font-weight: 700; }
+
+  .file-list { margin: 12px 0 0; padding-left: 20px; color: var(--granite); font-size: 15px; }
+
+  .dl-status { font-size: 14px; color: var(--moss); font-weight: 600; margin: 12px 0 0; }
+  .dl-status:empty { display: none; }
+  .dl-status .missing { display: block; margin-top: 8px; font-weight: 400; font-size: 13px; color: var(--granite); }
+  .dl-status a { color: var(--lake); }
+
+  .picker { position: relative; }
+
+  ul.suggest {
+    list-style: none; margin: 4px 0 0; padding: 0;
+    position: absolute; left: 0; right: 0; z-index: 5;
+    background: var(--white); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(14, 47, 65, 0.10);
+    max-height: 280px; overflow-y: auto;
+  }
+  ul.suggest[hidden] { display: none; }
+  ul.suggest li { padding: 12px 16px; cursor: pointer; font-size: 16px; }
+  ul.suggest li[aria-selected="true"], ul.suggest li:hover { background: var(--paper); }
+
+  .addr-msg { font-size: 14px; margin: 8px 0 16px; min-height: 1px; color: var(--granite); }
+  .addr-msg.warn { color: var(--error); }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .sent-list { margin: 10px 0 0; padding-left: 20px; color: var(--granite); font-size: 15px; }
+
+  .not-found, .error-state {
+    border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+    font-size: 15px; color: var(--granite);
+  }
+
+  .not-found.pulled { background: #FBF6EC; border-color: #E6D2AE; color: var(--lake-deep); }
+  .not-found.pulled .result-title { font-size: 18px; margin-bottom: 8px; }
+  .not-found.pulled a { color: var(--lake); font-weight: 700; }
+
+  .error-state { background: #FBF1EE; border-color: #E8C7BD; color: var(--error); }
+
+  .loading { font-size: 15px; color: var(--granite); padding: 4px 0; }
+
+  footer { margin-top: 32px; font-size: 13px; color: var(--granite); text-align: center; max-width: 480px; }
+
+  @media (prefers-reduced-motion: reduce) { button, .dl { transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Tahoe City Public Utility District &middot; Tahoe Cedars Project</div>
+  <h1>Get Your Permit Application Packet</h1>
+  <p class="subtitle">Choose your service address and enter your email. We'll email you the application packet and the maps for your property.</p>
+</header>
+
+<p class="notice">This tool is currently available for <strong>Phase 1</strong> customers only.</p>
+
+<main>
+  <div class="card">
+    <form id="lookup-form" novalidate>
+      <label for="addr">Service address</label>
+      <p class="field-hint">Start typing, then pick your address from the list.</p>
+      <div class="picker">
+        <input type="text" id="addr" autocomplete="off" placeholder="e.g. 7025 7th Ave" required
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
+        <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+      </div>
+      <p id="addr-msg" class="addr-msg" aria-live="polite"></p>
+
+      <label for="email">Email address</label>
+      <p class="field-hint">We'll send the packet here.</p>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this blank</label>
+        <input type="text" id="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" id="submit-btn">Email My Packet</button>
+    </form>
+
+    <div id="result" role="status" aria-live="polite"></div>
+  </div>
+</main>
+
+<footer>
+  Questions? Email the <a href="mailto:tahoecedars@tcpud.org">Tahoe Cedars project team</a>.
+</footer>
+
+<script>
+  const form = document.getElementById("lookup-form");
+  const resultEl = document.getElementById("result");
+  const submitBtn = document.getElementById("submit-btn");
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  const emailEl = document.getElementById("email");
+
+  // ---- Address picker (same behavior as the phase lookup) ----
+  // Must match addrKey() in src/normalize.js
+  const WORDS = {
+    avenue:"ave", av:"ave", boulevard:"blvd", street:"st", drive:"dr", road:"rd",
+    lane:"ln", court:"ct", circle:"cir", place:"pl", way:"wy", highway:"hwy",
+    west:"w", east:"e", north:"n", south:"s",
+    first:"1st", second:"2nd", third:"3rd", fourth:"4th", fifth:"5th", sixth:"6th", seventh:"7th", eighth:"8th", ninth:"9th", tenth:"10th", eleventh:"11th", twelfth:"12th", thirteenth:"13th", fourteenth:"14th", fifteenth:"15th", sixteenth:"16th", seventeenth:"17th", eighteenth:"18th", nineteenth:"19th", twentieth:"20th"
+  };
+  function addrKey(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/)
+      .filter(Boolean).map(function (w) { return WORDS[w] || w; }).join(" ");
+  }
+
+  const addrEl = document.getElementById("addr");
+  const list = document.getElementById("suggest");
+  const addrMsg = document.getElementById("addr-msg");
+  let addresses = [];   // [{ a: "7025 7TH AVENUE", k: "7025 7th ave" }]
+  let matches = [];
+  let active = -1;
+  let chosen = null;    // address entry picked from the list
+
+  fetch("/api/addresses").then(function (r) { return r.json(); }).then(function (d) {
+    // Each item is [address, 1 if a permit has already been pulled]
+    addresses = d.map(function (x) { return { a: x[0], k: addrKey(x[0]), pulled: x[1] === 1 }; });
+  }).catch(function () {});
+
+  function search(q) {
+    const tokens = addrKey(q).split(" ").filter(Boolean);
+    if (!tokens.length) return [];
+    return addresses.filter(function (r) {
+      const words = r.k.split(" ");
+      // each typed word must match the start of some word in the address
+      return tokens.every(function (t) { return words.some(function (w) { return w.startsWith(t); }); });
+    }).slice(0, 8);
+  }
+
+  function renderList() {
+    list.innerHTML = "";
+    matches.forEach(function (m, i) {
+      const li = document.createElement("li");
+      li.id = "opt" + i;
+      li.setAttribute("role", "option");
+      li.textContent = m.a;
+      li.setAttribute("aria-selected", i === active);
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); choose(m); });
+      list.appendChild(li);
+    });
+    const open = matches.length > 0;
+    list.hidden = !open;
+    addrEl.setAttribute("aria-expanded", open);
+    addrEl.setAttribute("aria-activedescendant", active >= 0 ? "opt" + active : "");
+  }
+
+  function setMsg(text, warn) {
+    addrMsg.textContent = text;
+    addrMsg.className = "addr-msg" + (warn ? " warn" : "");
+  }
+
+  function choose(m) {
+    addrEl.value = m.a;
+    chosen = m;
+    matches = []; active = -1; renderList();
+    setMsg("");
+    if (m.pulled) showPulled(m.a);
+    else { resultEl.innerHTML = ""; emailEl.focus(); }
+  }
+
+  function showPulled(address) {
+    resultEl.innerHTML =
+      '<div class="not-found pulled">' +
+        '<p class="result-address">' + escapeHtml(address) + '</p>' +
+        '<p class="result-title">A permit has already been pulled for this address</p>' +
+        '<p style="margin:0;">Please contact us at ' +
+          '<a href="mailto:tahoecedars@tcpud.org">tahoecedars@tcpud.org</a> with any questions.</p>' +
+      '</div>';
+  }
+
+  // Accepts a typed address if it exactly matches one on the list
+  function resolveTyped() {
+    if (chosen && chosen.k === addrKey(addrEl.value)) return chosen;
+    const exact = addresses.find(function (r) { return r.k === addrKey(addrEl.value); });
+    return exact || null;
+  }
+
+  addrEl.addEventListener("input", function () {
+    chosen = null;
+    resultEl.innerHTML = "";
+    setMsg("");
+    matches = search(addrEl.value);
+    active = -1;
+    renderList();
+  });
+
+  addrEl.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" && matches.length) {
+      active = (active + 1) % matches.length; renderList(); e.preventDefault();
+    } else if (e.key === "ArrowUp" && matches.length) {
+      active = (active - 1 + matches.length) % matches.length; renderList(); e.preventDefault();
+    } else if (e.key === "Enter" && matches.length) {
+      e.preventDefault();
+      if (active >= 0) choose(matches[active]);
+      else if (matches.length === 1) choose(matches[0]);
+    } else if (e.key === "Escape") {
+      matches = []; renderList();
+    }
+  });
+
+  addrEl.addEventListener("blur", function () {
+    setTimeout(function () {
+      const typed = addrEl.value.trim();
+      if (typed && !resolveTyped() && !search(typed).length) {
+        setMsg("We couldn't find that address. Try just the house number and street (for example \"7025 7th\"). " +
+          "If it still doesn't appear, it may be outside the current project area.", true);
+      }
+      matches = []; renderList();
+    }, 150);
+  });
+  // ---- end address picker ----
+
+  function reset() {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Email My Packet";
+  }
+
+  function showError(html) {
+    resultEl.innerHTML = '<div class="error-state">' + html + '</div>';
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const entry = resolveTyped();
+    const email = emailEl.value.trim();
+    if (!entry) {
+      setMsg(addrEl.value.trim()
+        ? "Please pick your address from the list."
+        : "Please enter your service address.", true);
+      addrEl.focus();
+      return;
+    }
+    if (entry.pulled) { showPulled(entry.a); return; }
+    const address = entry.a;
+    if (!email || !emailEl.checkValidity()) {
+      showError("Please enter a valid email address.");
+      emailEl.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    resultEl.innerHTML = '<p class="loading">Sending your packet. This can take up to 30 seconds...</p>';
+
+    try {
+      const res = await fetch("/api/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          address: address,
+          email: email,
+          website: document.getElementById("website").value
+        })
+      });
+      const data = await res.json().catch(function () { return {}; });
+
+      if (data.sent) {
+        resultEl.innerHTML =
+          '<div class="result-panel">' +
+            (data.address ? '<p class="result-address">' + escapeHtml(data.address) + '</p>' : '') +
+            '<p class="result-title">Your packet is on its way</p>' +
+            '<p style="margin:0;color:var(--granite);font-size:15px;">We emailed these to <strong>' +
+              escapeHtml(email) + '</strong> from tahoecedars@tcpud.org:</p>' +
+            '<ul class="sent-list">' +
+              '<li>Application Form TC2.1</li>' +
+              '<li>Permit Guidance</li>' +
+              '<li>Tahoe City Construction Details</li>' +
+              '<li>Your Property Map</li>' +
+              '<li>Your Property Map with Aerial Imagery</li>' +
+            '</ul>' +
+            '<p class="status-note">Don\'t see it in a few minutes? Check your spam or junk folder. ' +
+              'These documents are for applying only. They are not an issued permit.</p>' +
+          '</div>';
+        form.reset();
+        chosen = null;
+      } else if (data.error === "bad_email") {
+        showError("Please enter a valid email address.");
+      } else if (data.error === "too_many") {
+        showError("Too many requests. Please wait a minute and try again.");
+      } else if (data.error) {
+        showError('We couldn\'t send your packet right now. Please try again shortly, or email ' +
+          '<a href="mailto:tahoecedars@tcpud.org">tahoecedars@tcpud.org</a>.');
+      } else if (data.pulled) {
+        showPulled(data.address || address);
+      } else if (data.ambiguous) {
+        resultEl.innerHTML =
+          '<div class="not-found">We found more than one property matching that address. ' +
+          'Please contact TCPUD so we can send you the right documents.</div>';
+      } else {
+        resultEl.innerHTML =
+          '<div class="not-found">We couldn\'t find that address in the project area. ' +
+          'Double-check the spelling, or contact TCPUD if you believe this is an error.</div>';
+      }
+    } catch (err) {
+      showError("Something went wrong. Please try again in a moment.");
+    } finally {
+      reset();
+    }
+  });
+</script>
+
+</body>
+</html>

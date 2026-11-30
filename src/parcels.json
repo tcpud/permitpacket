@@ -1,0 +1,2298 @@
+[
+  {
+    "address": "269 ELM STREET",
+    "number": "269",
+    "street": "elm st",
+    "streetBase": "elm",
+    "apn": "015-103-010",
+    "mapFile": "Ph1_ELM ST 269_No Imagery.pdf",
+    "imageryMapFile": "Ph1_ELM ST 269_Imagery.pdf"
+  },
+  {
+    "address": "279 ELM STREET",
+    "number": "279",
+    "street": "elm st",
+    "streetBase": "elm",
+    "apn": "015-103-030",
+    "mapFile": "Ph1_ELM ST 279_No Imagery.pdf",
+    "imageryMapFile": "Ph1_ELM ST 279_Imagery.pdf"
+  },
+  {
+    "address": "291 PINE STREET",
+    "number": "291",
+    "street": "pine st",
+    "streetBase": "pine",
+    "apn": "015-032-024",
+    "mapFile": "Ph1_PINE ST 291_No Imagery.pdf",
+    "imageryMapFile": "Ph1_PINE ST 291_Imagery.pdf"
+  },
+  {
+    "address": "369 POPLAR STREET",
+    "number": "369",
+    "street": "poplar st",
+    "streetBase": "poplar",
+    "apn": "015-153-011",
+    "mapFile": "Ph1_POPLAR ST 369_No Imagery.pdf",
+    "imageryMapFile": "Ph1_POPLAR ST 369_Imagery.pdf"
+  },
+  {
+    "address": "394 OAK STREET",
+    "number": "394",
+    "street": "oak st",
+    "streetBase": "oak",
+    "apn": "015-153-003",
+    "mapFile": "Ph1_OAK ST 394_No Imagery.pdf",
+    "imageryMapFile": "Ph1_OAK ST 394_Imagery.pdf"
+  },
+  {
+    "address": "395 OAK STREET",
+    "number": "395",
+    "street": "oak st",
+    "streetBase": "oak",
+    "apn": "015-203-012",
+    "mapFile": "Ph1_OAK ST 395_No Imagery.pdf",
+    "imageryMapFile": "Ph1_OAK ST 395_Imagery.pdf"
+  },
+  {
+    "address": "404 OAK STREET",
+    "number": "404",
+    "street": "oak st",
+    "streetBase": "oak",
+    "apn": "015-153-002",
+    "mapFile": "Ph1_OAK ST 404_No Imagery.pdf",
+    "imageryMapFile": "Ph1_OAK ST 404_Imagery.pdf"
+  },
+  {
+    "address": "411 FIR STREET",
+    "number": "411",
+    "street": "fir st",
+    "streetBase": "fir",
+    "apn": "015-253-011",
+    "mapFile": "Ph1_FIR ST 411_No Imagery.pdf",
+    "imageryMapFile": "Ph1_FIR ST 411_Imagery.pdf"
+  },
+  {
+    "address": "423 FIR STREET",
+    "number": "423",
+    "street": "fir st",
+    "streetBase": "fir",
+    "apn": "015-253-001",
+    "mapFile": "Ph1_FIR ST 423_No Imagery.pdf",
+    "imageryMapFile": "Ph1_FIR ST 423_Imagery.pdf"
+  },
+  {
+    "address": "435 FIR STREET",
+    "number": "435",
+    "street": "fir st",
+    "streetBase": "fir",
+    "apn": "015-252-017",
+    "mapFile": "Ph1_FIR ST 435_No Imagery.pdf",
+    "imageryMapFile": "Ph1_FIR ST 435_Imagery.pdf"
+  },
+  {
+    "address": "478 ALDER STREET",
+    "number": "478",
+    "street": "alder st",
+    "streetBase": "alder",
+    "apn": "015-251-022",
+    "mapFile": "Ph1_ALDER ST 478_No Imagery.pdf",
+    "imageryMapFile": "Ph1_ALDER ST 478_Imagery.pdf"
+  },
+  {
+    "address": "479 ALDER STREET",
+    "number": "479",
+    "street": "alder st",
+    "streetBase": "alder",
+    "apn": "015-301-014",
+    "mapFile": "Ph1_ALDER ST 479_No Imagery.pdf",
+    "imageryMapFile": "Ph1_ALDER ST 479_Imagery.pdf"
+  },
+  {
+    "address": "484 ALDER STREET",
+    "number": "484",
+    "street": "alder st",
+    "streetBase": "alder",
+    "apn": "015-251-021",
+    "mapFile": "Ph1_ALDER ST 484_No Imagery.pdf",
+    "imageryMapFile": "Ph1_ALDER ST 484_Imagery.pdf"
+  },
+  {
+    "address": "489 ALDER STREET",
+    "number": "489",
+    "street": "alder st",
+    "streetBase": "alder",
+    "apn": "015-301-001",
+    "mapFile": "Ph1_ALDER ST 489_No Imagery.pdf",
+    "imageryMapFile": "Ph1_ALDER ST 489_Imagery.pdf"
+  },
+  {
+    "address": "7008 9TH AVENUE",
+    "number": "7008",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-031-010",
+    "mapFile": "Ph1_9TH AVE 7008_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7008_Imagery.pdf"
+  },
+  {
+    "address": "7012 9TH AVENUE",
+    "number": "7012",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-031-008",
+    "mapFile": "Ph1_9TH AVE 7012_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7012_Imagery.pdf"
+  },
+  {
+    "address": "7012 7TH AVENUE",
+    "number": "7012",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-033-026",
+    "mapFile": "Ph1_7TH AVE 7012_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7012_Imagery.pdf"
+  },
+  {
+    "address": "7013 8TH AVENUE",
+    "number": "7013",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-033-025",
+    "mapFile": "Ph1_8TH AVE 7013_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7013_Imagery.pdf"
+  },
+  {
+    "address": "7016 7TH AVENUE",
+    "number": "7016",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-033-027",
+    "mapFile": "Ph1_7TH AVE 7016_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7016_Imagery.pdf"
+  },
+  {
+    "address": "7020 9TH AVENUE",
+    "number": "7020",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-031-007",
+    "mapFile": "Ph1_9TH AVE 7020_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7020_Imagery.pdf"
+  },
+  {
+    "address": "7020 8TH AVENUE",
+    "number": "7020",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-032-023",
+    "mapFile": "Ph1_8TH AVE 7020_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7020_Imagery.pdf"
+  },
+  {
+    "address": "7020 7TH AVENUE",
+    "number": "7020",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-033-009",
+    "mapFile": "Ph1_7TH AVE 7020_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7020_Imagery.pdf"
+  },
+  {
+    "address": "7021 8TH AVENUE",
+    "number": "7021",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-033-023",
+    "mapFile": "Ph1_8TH AVE 7021_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7021_Imagery.pdf"
+  },
+  {
+    "address": "7024 7TH AVENUE",
+    "number": "7024",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-033-011",
+    "mapFile": "Ph1_7TH AVE 7024_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7024_Imagery.pdf"
+  },
+  {
+    "address": "7025 9TH AVENUE",
+    "number": "7025",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-032-004",
+    "mapFile": "Ph1_9TH AVE 7025_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7025_Imagery.pdf"
+  },
+  {
+    "address": "7025 8TH AVENUE",
+    "number": "7025",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-033-021",
+    "mapFile": "Ph1_8TH AVE 7025_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7025_Imagery.pdf"
+  },
+  {
+    "address": "7025 7TH AVENUE",
+    "number": "7025",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-034-005",
+    "mapFile": "Ph1_7TH AVE 7025_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7025_Imagery.pdf"
+  },
+  {
+    "address": "7028 9TH AVENUE",
+    "number": "7028",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-031-005",
+    "mapFile": "Ph1_9TH AVE 7028_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7028_Imagery.pdf"
+  },
+  {
+    "address": "7028 7TH AVENUE",
+    "number": "7028",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-033-008",
+    "mapFile": "Ph1_7TH AVE 7028_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7028_Imagery.pdf"
+  },
+  {
+    "address": "7032 9TH AVENUE",
+    "number": "7032",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-031-013",
+    "mapFile": "Ph1_9TH AVE 7032_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7032_Imagery.pdf"
+  },
+  {
+    "address": "7033 9TH AVENUE",
+    "number": "7033",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-032-018",
+    "mapFile": "Ph1_9TH AVE 7033_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7033_Imagery.pdf"
+  },
+  {
+    "address": "7041 7TH AVENUE",
+    "number": "7041",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-034-023",
+    "mapFile": "Ph1_7TH AVE 7041_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7041_Imagery.pdf"
+  },
+  {
+    "address": "7048 8TH AVENUE",
+    "number": "7048",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-062-010",
+    "mapFile": "Ph1_8TH AVE 7048_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7048_Imagery.pdf"
+  },
+  {
+    "address": "7052 8TH AVENUE",
+    "number": "7052",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-062-009",
+    "mapFile": "Ph1_8TH AVE 7052_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7052_Imagery.pdf"
+  },
+  {
+    "address": "7053 9TH AVENUE",
+    "number": "7053",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-062-025",
+    "mapFile": "Ph1_9TH AVE 7053_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7053_Imagery.pdf"
+  },
+  {
+    "address": "7053 7TH AVENUE",
+    "number": "7053",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-064-002",
+    "mapFile": "Ph1_7TH AVE 7053_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7053_Imagery.pdf"
+  },
+  {
+    "address": "7056 9TH AVENUE",
+    "number": "7056",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-061-015",
+    "mapFile": "Ph1_9TH AVE 7056_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7056_Imagery.pdf"
+  },
+  {
+    "address": "7056 8TH AVENUE",
+    "number": "7056",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-062-008",
+    "mapFile": "Ph1_8TH AVE 7056_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7056_Imagery.pdf"
+  },
+  {
+    "address": "7057 9TH AVENUE",
+    "number": "7057",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-062-011",
+    "mapFile": "Ph1_9TH AVE 7057_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7057_Imagery.pdf"
+  },
+  {
+    "address": "7057 7TH AVENUE",
+    "number": "7057",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-064-003",
+    "mapFile": "Ph1_7TH AVE 7057_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7057_Imagery.pdf"
+  },
+  {
+    "address": "7060 7TH AVENUE",
+    "number": "7060",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-063-010",
+    "mapFile": "Ph1_7TH AVE 7060_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7060_Imagery.pdf"
+  },
+  {
+    "address": "7061 9TH AVENUE",
+    "number": "7061",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-062-012",
+    "mapFile": "Ph1_9TH AVE 7061_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7061_Imagery.pdf"
+  },
+  {
+    "address": "7061 8TH AVENUE",
+    "number": "7061",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-063-014",
+    "mapFile": "Ph1_8TH AVE 7061_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7061_Imagery.pdf"
+  },
+  {
+    "address": "7065 9TH AVENUE",
+    "number": "7065",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-062-021",
+    "mapFile": "Ph1_9TH AVE 7065_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7065_Imagery.pdf"
+  },
+  {
+    "address": "7065 7TH AVENUE",
+    "number": "7065",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-064-014",
+    "mapFile": "Ph1_7TH AVE 7065_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7065_Imagery.pdf"
+  },
+  {
+    "address": "7072 9TH AVENUE",
+    "number": "7072",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-061-005",
+    "mapFile": "Ph1_9TH AVE 7072_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7072_Imagery.pdf"
+  },
+  {
+    "address": "7076 9TH AVENUE",
+    "number": "7076",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-061-026",
+    "mapFile": "Ph1_9TH AVE 7076_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7076_Imagery.pdf"
+  },
+  {
+    "address": "7076 8TH AVENUE",
+    "number": "7076",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-062-013",
+    "mapFile": "Ph1_8TH AVE 7076_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7076_Imagery.pdf"
+  },
+  {
+    "address": "7076 7TH AVENUE",
+    "number": "7076",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-063-006",
+    "mapFile": "Ph1_7TH AVE 7076_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7076_Imagery.pdf"
+  },
+  {
+    "address": "7080 9TH AVENUE",
+    "number": "7080",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-061-025",
+    "mapFile": "Ph1_9TH AVE 7080_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7080_Imagery.pdf"
+  },
+  {
+    "address": "7094 8TH AVENUE",
+    "number": "7094",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-102-024",
+    "mapFile": "Ph1_8TH AVE 7094_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7094_Imagery.pdf"
+  },
+  {
+    "address": "7094 7TH AVENUE",
+    "number": "7094",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-103-011",
+    "mapFile": "Ph1_7TH AVE 7094_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7094_Imagery.pdf"
+  },
+  {
+    "address": "7099 9TH AVENUE",
+    "number": "7099",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-102-025",
+    "mapFile": "Ph1_9TH AVE 7099_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7099_Imagery.pdf"
+  },
+  {
+    "address": "7102 9TH AVENUE",
+    "number": "7102",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-101-019",
+    "mapFile": "Ph1_9TH AVE 7102_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7102_Imagery.pdf"
+  },
+  {
+    "address": "7102 8TH AVENUE",
+    "number": "7102",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-102-031",
+    "mapFile": "Ph1_8TH AVE 7102_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7102_Imagery.pdf"
+  },
+  {
+    "address": "7103 7TH AVENUE",
+    "number": "7103",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-104-003",
+    "mapFile": "Ph1_7TH AVE 7103_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7103_Imagery.pdf"
+  },
+  {
+    "address": "7107 9TH AVENUE",
+    "number": "7107",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-102-026",
+    "mapFile": "Ph1_9TH AVE 7107_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7107_Imagery.pdf"
+  },
+  {
+    "address": "7107 8TH AVENUE",
+    "number": "7107",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-103-018",
+    "mapFile": "Ph1_8TH AVE 7107_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7107_Imagery.pdf"
+  },
+  {
+    "address": "7107 7TH AVENUE",
+    "number": "7107",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-104-004",
+    "mapFile": "Ph1_7TH AVE 7107_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7107_Imagery.pdf"
+  },
+  {
+    "address": "7108 7TH AVENUE",
+    "number": "7108",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-103-013",
+    "mapFile": "Ph1_7TH AVE 7108_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7108_Imagery.pdf"
+  },
+  {
+    "address": "7109 7TH AVENUE",
+    "number": "7109",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-104-016",
+    "mapFile": "Ph1_7TH AVE 7109_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7109_Imagery.pdf"
+  },
+  {
+    "address": "7112 8TH AVENUE",
+    "number": "7112",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-102-022",
+    "mapFile": "Ph1_8TH AVE 7112_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7112_Imagery.pdf"
+  },
+  {
+    "address": "7112 7TH AVENUE",
+    "number": "7112",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-103-007",
+    "mapFile": "Ph1_7TH AVE 7112_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7112_Imagery.pdf"
+  },
+  {
+    "address": "7113 8TH AVENUE",
+    "number": "7113",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-103-016",
+    "mapFile": "Ph1_8TH AVE 7113_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7113_Imagery.pdf"
+  },
+  {
+    "address": "7113 7TH AVENUE",
+    "number": "7113",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-104-015",
+    "mapFile": "Ph1_7TH AVE 7113_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7113_Imagery.pdf"
+  },
+  {
+    "address": "7118 8TH AVENUE",
+    "number": "7118",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-102-006",
+    "mapFile": "Ph1_8TH AVE 7118_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7118_Imagery.pdf"
+  },
+  {
+    "address": "7118 7TH AVENUE",
+    "number": "7118",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-103-006",
+    "mapFile": "Ph1_7TH AVE 7118_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7118_Imagery.pdf"
+  },
+  {
+    "address": "7119 7TH AVENUE",
+    "number": "7119",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-104-014",
+    "mapFile": "Ph1_7TH AVE 7119_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7119_Imagery.pdf"
+  },
+  {
+    "address": "7122 9TH AVENUE",
+    "number": "7122",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-101-015",
+    "mapFile": "Ph1_9TH AVE 7122_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7122_Imagery.pdf"
+  },
+  {
+    "address": "7122 8TH AVENUE",
+    "number": "7122",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-102-007",
+    "mapFile": "Ph1_8TH AVE 7122_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7122_Imagery.pdf"
+  },
+  {
+    "address": "7122 7TH AVENUE",
+    "number": "7122",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-103-005",
+    "mapFile": "Ph1_7TH AVE 7122_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7122_Imagery.pdf"
+  },
+  {
+    "address": "7123 7TH AVENUE",
+    "number": "7123",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-104-013",
+    "mapFile": "Ph1_7TH AVE 7123_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7123_Imagery.pdf"
+  },
+  {
+    "address": "7124 8TH AVENUE",
+    "number": "7124",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-102-008",
+    "mapFile": "Ph1_8TH AVE 7124_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7124_Imagery.pdf"
+  },
+  {
+    "address": "7124 7TH AVENUE",
+    "number": "7124",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-103-004",
+    "mapFile": "Ph1_7TH AVE 7124_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7124_Imagery.pdf"
+  },
+  {
+    "address": "7125 9TH AVENUE",
+    "number": "7125",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-102-009",
+    "mapFile": "Ph1_9TH AVE 7125_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7125_Imagery.pdf"
+  },
+  {
+    "address": "7132 9TH AVENUE",
+    "number": "7132",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-151-008",
+    "mapFile": "Ph1_9TH AVE 7132_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7132_Imagery.pdf"
+  },
+  {
+    "address": "7132 8TH AVENUE",
+    "number": "7132",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-152-006",
+    "mapFile": "Ph1_8TH AVE 7132_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7132_Imagery.pdf"
+  },
+  {
+    "address": "7132 7TH AVENUE",
+    "number": "7132",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-153-010",
+    "mapFile": "Ph1_7TH AVE 7132_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7132_Imagery.pdf"
+  },
+  {
+    "address": "7133 9TH AVENUE",
+    "number": "7133",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-152-007",
+    "mapFile": "Ph1_9TH AVE 7133_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7133_Imagery.pdf"
+  },
+  {
+    "address": "7136 7TH AVENUE",
+    "number": "7136",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-153-009",
+    "mapFile": "Ph1_7TH AVE 7136_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7136_Imagery.pdf"
+  },
+  {
+    "address": "7137 7TH AVENUE",
+    "number": "7137",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-154-017",
+    "mapFile": "Ph1_7TH AVE 7137_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7137_Imagery.pdf"
+  },
+  {
+    "address": "7140 9TH AVENUE",
+    "number": "7140",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-151-007",
+    "mapFile": "Ph1_9TH AVE 7140_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7140_Imagery.pdf"
+  },
+  {
+    "address": "7140 7TH AVENUE",
+    "number": "7140",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-153-008",
+    "mapFile": "Ph1_7TH AVE 7140_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7140_Imagery.pdf"
+  },
+  {
+    "address": "7141 9TH AVENUE",
+    "number": "7141",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-152-001",
+    "mapFile": "Ph1_9TH AVE 7141_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7141_Imagery.pdf"
+  },
+  {
+    "address": "7141 7TH AVENUE",
+    "number": "7141",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-154-018",
+    "mapFile": "Ph1_7TH AVE 7141_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7141_Imagery.pdf"
+  },
+  {
+    "address": "7144 8TH AVENUE",
+    "number": "7144",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-152-018",
+    "mapFile": "Ph1_8TH AVE 7144_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7144_Imagery.pdf"
+  },
+  {
+    "address": "7144 7TH AVENUE",
+    "number": "7144",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-153-007",
+    "mapFile": "Ph1_7TH AVE 7144_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7144_Imagery.pdf"
+  },
+  {
+    "address": "7145 8TH AVENUE",
+    "number": "7145",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-153-014",
+    "mapFile": "Ph1_8TH AVE 7145_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7145_Imagery.pdf"
+  },
+  {
+    "address": "7148 9TH AVENUE",
+    "number": "7148",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-151-022",
+    "mapFile": "Ph1_9TH AVE 7148_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7148_Imagery.pdf"
+  },
+  {
+    "address": "7149 7TH AVENUE",
+    "number": "7149",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-154-019",
+    "mapFile": "Ph1_7TH AVE 7149_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7149_Imagery.pdf"
+  },
+  {
+    "address": "7152 9TH AVENUE",
+    "number": "7152",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-151-009",
+    "mapFile": "Ph1_9TH AVE 7152_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7152_Imagery.pdf"
+  },
+  {
+    "address": "7153 8TH AVENUE",
+    "number": "7153",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-153-015",
+    "mapFile": "Ph1_8TH AVE 7153_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7153_Imagery.pdf"
+  },
+  {
+    "address": "7156 9TH AVENUE",
+    "number": "7156",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-151-010",
+    "mapFile": "Ph1_9TH AVE 7156_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7156_Imagery.pdf"
+  },
+  {
+    "address": "7156 8TH AVENUE",
+    "number": "7156",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-152-022",
+    "mapFile": "Ph1_8TH AVE 7156_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7156_Imagery.pdf"
+  },
+  {
+    "address": "7157 9TH AVENUE",
+    "number": "7157",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-152-012",
+    "mapFile": "Ph1_9TH AVE 7157_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7157_Imagery.pdf"
+  },
+  {
+    "address": "7157 8TH AVENUE",
+    "number": "7157",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-153-016",
+    "mapFile": "Ph1_8TH AVE 7157_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7157_Imagery.pdf"
+  },
+  {
+    "address": "7160 7TH AVENUE",
+    "number": "7160",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-153-005",
+    "mapFile": "Ph1_7TH AVE 7160_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7160_Imagery.pdf"
+  },
+  {
+    "address": "7161 9TH AVENUE",
+    "number": "7161",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-152-013",
+    "mapFile": "Ph1_9TH AVE 7161_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7161_Imagery.pdf"
+  },
+  {
+    "address": "7161 7TH AVENUE",
+    "number": "7161",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-154-023",
+    "mapFile": "Ph1_7TH AVE 7161_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7161_Imagery.pdf"
+  },
+  {
+    "address": "7164 8TH AVENUE",
+    "number": "7164",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-152-021",
+    "mapFile": "Ph1_8TH AVE 7164_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7164_Imagery.pdf"
+  },
+  {
+    "address": "7164 7TH AVENUE",
+    "number": "7164",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-153-004",
+    "mapFile": "Ph1_7TH AVE 7164_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7164_Imagery.pdf"
+  },
+  {
+    "address": "7169 9TH AVENUE",
+    "number": "7169",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-152-015",
+    "mapFile": "Ph1_9TH AVE 7169_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7169_Imagery.pdf"
+  },
+  {
+    "address": "7181 9TH AVENUE",
+    "number": "7181",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-202-006",
+    "mapFile": "Ph1_9TH AVE 7181_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7181_Imagery.pdf"
+  },
+  {
+    "address": "7185 7TH AVENUE",
+    "number": "7185",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-204-003",
+    "mapFile": "Ph1_7TH AVE 7185_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7185_Imagery.pdf"
+  },
+  {
+    "address": "7192 7TH AVENUE",
+    "number": "7192",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-203-034",
+    "mapFile": "Ph1_7TH AVE 7192_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7192_Imagery.pdf"
+  },
+  {
+    "address": "7193 9TH AVENUE",
+    "number": "7193",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-202-008",
+    "mapFile": "Ph1_9TH AVE 7193_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7193_Imagery.pdf"
+  },
+  {
+    "address": "7197 7TH AVENUE",
+    "number": "7197",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-204-025",
+    "mapFile": "Ph1_7TH AVE 7197_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7197_Imagery.pdf"
+  },
+  {
+    "address": "7200 9TH AVENUE",
+    "number": "7200",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-201-012",
+    "mapFile": "Ph1_9TH AVE 7200_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7200_Imagery.pdf"
+  },
+  {
+    "address": "7200 7TH AVENUE",
+    "number": "7200",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-203-006",
+    "mapFile": "Ph1_7TH AVE 7200_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7200_Imagery.pdf"
+  },
+  {
+    "address": "7201 7TH AVENUE",
+    "number": "7201",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-204-021",
+    "mapFile": "Ph1_7TH AVE 7201_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7201_Imagery.pdf"
+  },
+  {
+    "address": "7205 7TH AVENUE",
+    "number": "7205",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-204-015",
+    "mapFile": "Ph1_7TH AVE 7205_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7205_Imagery.pdf"
+  },
+  {
+    "address": "7208 7TH AVENUE",
+    "number": "7208",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "apn": "015-203-019",
+    "mapFile": "Ph1_7TH AVE 7208_No Imagery.pdf",
+    "imageryMapFile": "Ph1_7TH AVE 7208_Imagery.pdf"
+  },
+  {
+    "address": "7212 9TH AVENUE",
+    "number": "7212",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-201-015",
+    "mapFile": "Ph1_9TH AVE 7212_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7212_Imagery.pdf"
+  },
+  {
+    "address": "7213 9TH AVENUE",
+    "number": "7213",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-202-013",
+    "mapFile": "Ph1_9TH AVE 7213_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7213_Imagery.pdf"
+  },
+  {
+    "address": "7218 9TH AVENUE",
+    "number": "7218",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-251-023",
+    "mapFile": "Ph1_9TH AVE 7218_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7218_Imagery.pdf"
+  },
+  {
+    "address": "7223 8TH AVENUE",
+    "number": "7223",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-253-002",
+    "mapFile": "Ph1_8TH AVE 7223_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7223_Imagery.pdf"
+  },
+  {
+    "address": "7226 9TH AVENUE",
+    "number": "7226",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-251-013",
+    "mapFile": "Ph1_9TH AVE 7226_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7226_Imagery.pdf"
+  },
+  {
+    "address": "7226 8TH AVENUE",
+    "number": "7226",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-252-015",
+    "mapFile": "Ph1_8TH AVE 7226_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7226_Imagery.pdf"
+  },
+  {
+    "address": "7227 8TH AVENUE",
+    "number": "7227",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-253-024",
+    "mapFile": "Ph1_8TH AVE 7227_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7227_Imagery.pdf"
+  },
+  {
+    "address": "7231 8TH AVENUE",
+    "number": "7231",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-253-023",
+    "mapFile": "Ph1_8TH AVE 7231_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7231_Imagery.pdf"
+  },
+  {
+    "address": "7238 8TH AVENUE",
+    "number": "7238",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-252-012",
+    "mapFile": "Ph1_8TH AVE 7238_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7238_Imagery.pdf"
+  },
+  {
+    "address": "7239 8TH AVENUE",
+    "number": "7239",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-253-017",
+    "mapFile": "Ph1_8TH AVE 7239_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7239_Imagery.pdf"
+  },
+  {
+    "address": "7242 8TH AVENUE",
+    "number": "7242",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-252-011",
+    "mapFile": "Ph1_8TH AVE 7242_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7242_Imagery.pdf"
+  },
+  {
+    "address": "7246 8TH AVENUE",
+    "number": "7246",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-252-010",
+    "mapFile": "Ph1_8TH AVE 7246_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7246_Imagery.pdf"
+  },
+  {
+    "address": "7247 9TH AVENUE",
+    "number": "7247",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-252-005",
+    "mapFile": "Ph1_9TH AVE 7247_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7247_Imagery.pdf"
+  },
+  {
+    "address": "7250 8TH AVENUE",
+    "number": "7250",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-252-009",
+    "mapFile": "Ph1_8TH AVE 7250_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7250_Imagery.pdf"
+  },
+  {
+    "address": "7251 9TH AVENUE",
+    "number": "7251",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-252-006",
+    "mapFile": "Ph1_9TH AVE 7251_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7251_Imagery.pdf"
+  },
+  {
+    "address": "7263 8TH AVENUE",
+    "number": "7263",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-303-027",
+    "mapFile": "Ph1_8TH AVE 7263_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7263_Imagery.pdf"
+  },
+  {
+    "address": "7275 9TH AVENUE",
+    "number": "7275",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-302-038",
+    "mapFile": "Ph1_9TH AVE 7275_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7275_Imagery.pdf"
+  },
+  {
+    "address": "7283 8TH AVENUE",
+    "number": "7283",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-303-033",
+    "mapFile": "Ph1_8TH AVE 7283_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7283_Imagery.pdf"
+  },
+  {
+    "address": "7286 9TH AVENUE",
+    "number": "7286",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-301-008",
+    "mapFile": "Ph1_9TH AVE 7286_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7286_Imagery.pdf"
+  },
+  {
+    "address": "7302 9TH AVENUE",
+    "number": "7302",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "apn": "015-301-030",
+    "mapFile": "Ph1_9TH AVE 7302_No Imagery.pdf",
+    "imageryMapFile": "Ph1_9TH AVE 7302_Imagery.pdf"
+  },
+  {
+    "address": "7303 8TH AVENUE",
+    "number": "7303",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "apn": "015-303-021",
+    "mapFile": "Ph1_8TH AVE 7303_No Imagery.pdf",
+    "imageryMapFile": "Ph1_8TH AVE 7303_Imagery.pdf"
+  },
+  {
+    "address": "7255 10TH AVE",
+    "number": "7255",
+    "street": "10th ave",
+    "streetBase": "10th",
+    "pulled": true
+  },
+  {
+    "address": "7013 7TH AVENUE",
+    "number": "7013",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7017 7TH AVENUE",
+    "number": "7017",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7021 7TH AVENUE",
+    "number": "7021",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7029 7TH AVENUE",
+    "number": "7029",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7032 7TH AVENUE",
+    "number": "7032",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7033 7TH AVENUE",
+    "number": "7033",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7034 7TH AVENUE",
+    "number": "7034",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7048 7TH AVENUE",
+    "number": "7048",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7049 7TH AVENUE",
+    "number": "7049",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7052 7TH AVENUE",
+    "number": "7052",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7068 7TH AVENUE",
+    "number": "7068",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7069 7TH AVENUE",
+    "number": "7069",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7073 7TH AVENUE",
+    "number": "7073",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7077 7TH AVENUE",
+    "number": "7077",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7081 7TH AVENUE",
+    "number": "7081",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7082 7TH AVENUE",
+    "number": "7082",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7095 7TH AVENUE",
+    "number": "7095",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7098 7TH AVENUE",
+    "number": "7098",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7099 7TH AVENUE",
+    "number": "7099",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7102 7TH AVENUE",
+    "number": "7102",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7133 7TH AVENUE",
+    "number": "7133",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7145 7TH AVENUE",
+    "number": "7145",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7153 7TH AVENUE",
+    "number": "7153",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7157 7TH AVENUE",
+    "number": "7157",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7165 7TH AVENUE",
+    "number": "7165",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7193 7TH AVENUE",
+    "number": "7193",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7196 7TH AVENUE",
+    "number": "7196",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7204 7TH AVENUE",
+    "number": "7204",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7209 7TH AVENUE",
+    "number": "7209",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7222 7TH AVENUE",
+    "number": "7222",
+    "street": "7th ave",
+    "streetBase": "7th",
+    "pulled": true
+  },
+  {
+    "address": "7008 8TH AVENUE",
+    "number": "7008",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7017 8TH AVENUE",
+    "number": "7017",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7026 8TH AVENUE",
+    "number": "7026",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7029 8TH AVENUE",
+    "number": "7029",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7032 8TH AVENUE",
+    "number": "7032",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7033 8TH AVENUE",
+    "number": "7033",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7036 8TH AVENUE",
+    "number": "7036",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7040 8TH AVENUE",
+    "number": "7040",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7057 8TH AVENUE",
+    "number": "7057",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7064 8TH AVENUE",
+    "number": "7064",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7065 8TH AVENUE",
+    "number": "7065",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7068 8TH AVENUE",
+    "number": "7068",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7072 8TH AVENUE",
+    "number": "7072",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7073 8TH AVENUE",
+    "number": "7073",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7080 8TH AVENUE",
+    "number": "7080",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7084 8TH AVENUE",
+    "number": "7084",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7136 8TH AVENUE",
+    "number": "7136",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7137 8TH AVENUE",
+    "number": "7137",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7148 8TH AVENUE",
+    "number": "7148",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7160 8TH AVENUE",
+    "number": "7160",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7161 8TH AVENUE",
+    "number": "7161",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7165 8TH AVENUE",
+    "number": "7165",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7180 8TH AVENUE",
+    "number": "7180",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7181 8TH AVENUE",
+    "number": "7181",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7185 8TH AVENUE",
+    "number": "7185",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7208 8TH AVENUE",
+    "number": "7208",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7234 8TH AVENUE",
+    "number": "7234",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7235 8TH AVENUE",
+    "number": "7235",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7243 8TH AVENUE",
+    "number": "7243",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7247 8TH AVENUE",
+    "number": "7247",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7251 8TH AVENUE",
+    "number": "7251",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7255 8TH AVENUE",
+    "number": "7255",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7270 8TH AVENUE",
+    "number": "7270",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7271 8TH AVENUE",
+    "number": "7271",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7274 8TH AVENUE",
+    "number": "7274",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7275 8TH AVENUE",
+    "number": "7275",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7279 8TH AVENUE",
+    "number": "7279",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7286 8TH AVENUE",
+    "number": "7286",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7291 8TH AVENUE",
+    "number": "7291",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7295 8TH AVENUE",
+    "number": "7295",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7298 8TH AVENUE",
+    "number": "7298",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7306 8TH AVENUE",
+    "number": "7306",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7307 8TH AVENUE",
+    "number": "7307",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7311 8TH AVENUE",
+    "number": "7311",
+    "street": "8th ave",
+    "streetBase": "8th",
+    "pulled": true
+  },
+  {
+    "address": "7009 9TH AVENUE",
+    "number": "7009",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7017 9TH AVENUE",
+    "number": "7017",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7024 9TH AVENUE",
+    "number": "7024",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7029 9TH AVENUE",
+    "number": "7029",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7036 9TH AVENUE",
+    "number": "7036",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7041 9TH AVENUE",
+    "number": "7041",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7049 9TH AVENUE",
+    "number": "7049",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7052 9TH AVENUE",
+    "number": "7052",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7060 9TH AVENUE",
+    "number": "7060",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7064 9TH AVENUE",
+    "number": "7064",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7069 9TH AVENUE",
+    "number": "7069",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7073 9TH AVENUE",
+    "number": "7073",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7077 9TH AVENUE",
+    "number": "7077",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7081 9TH AVENUE",
+    "number": "7081",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7082 9TH AVENUE",
+    "number": "7082",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7091 9TH AVENUE",
+    "number": "7091",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7094 9TH AVENUE",
+    "number": "7094",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7095 9TH AVENUE",
+    "number": "7095",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7106 9TH AVENUE",
+    "number": "7106",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7108 9TH AVENUE",
+    "number": "7108",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7112 9TH AVENUE",
+    "number": "7112",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7113 9TH AVENUE",
+    "number": "7113",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7123 9TH AVENUE",
+    "number": "7123",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7137 9TH AVENUE",
+    "number": "7137",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7145 9TH AVENUE",
+    "number": "7145",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7149 9TH AVENUE",
+    "number": "7149",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7160 9TH AVENUE",
+    "number": "7160",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7185 9TH AVENUE",
+    "number": "7185",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7188 9TH AVENUE",
+    "number": "7188",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7189 9TH AVENUE",
+    "number": "7189",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7192 9TH AVENUE",
+    "number": "7192",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7197 9TH AVENUE",
+    "number": "7197",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7222 9TH AVENUE",
+    "number": "7222",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7236 9TH AVENUE",
+    "number": "7236",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7271 9TH AVENUE",
+    "number": "7271",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7282 9TH AVENUE",
+    "number": "7282",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7287 9TH AVENUE",
+    "number": "7287",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7290 9TH AVENUE",
+    "number": "7290",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7295 9TH AVENUE",
+    "number": "7295",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7303 9TH AVENUE",
+    "number": "7303",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "7306 9TH AVENUE",
+    "number": "7306",
+    "street": "9th ave",
+    "streetBase": "9th",
+    "pulled": true
+  },
+  {
+    "address": "453 ALDER STREET",
+    "number": "453",
+    "street": "alder st",
+    "streetBase": "alder",
+    "pulled": true
+  },
+  {
+    "address": "454 ALDER STREET",
+    "number": "454",
+    "street": "alder st",
+    "streetBase": "alder",
+    "pulled": true
+  },
+  {
+    "address": "464 ALDER STREET",
+    "number": "464",
+    "street": "alder st",
+    "streetBase": "alder",
+    "pulled": true
+  },
+  {
+    "address": "465 ALDER STREET",
+    "number": "465",
+    "street": "alder st",
+    "streetBase": "alder",
+    "pulled": true
+  },
+  {
+    "address": "7233 CHINKAPIN RD",
+    "number": "7233",
+    "street": "chinkapin rd",
+    "streetBase": "chinkapin",
+    "pulled": true
+  },
+  {
+    "address": "281 ELM STREET",
+    "number": "281",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "317 ELM STREET",
+    "number": "317",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "428 ELM STREET",
+    "number": "428",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "440 ELM STREET",
+    "number": "440",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "460 ELM STREET",
+    "number": "460",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "461 ELM STREET",
+    "number": "461",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "465 ELM STREET",
+    "number": "465",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "469 ELM STREET",
+    "number": "469",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "470 ELM STREET",
+    "number": "470",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "473 ELM STREET",
+    "number": "473",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "481 ELM STREET",
+    "number": "481",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "484 ELM STREET",
+    "number": "484",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "485 ELM STREET",
+    "number": "485",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "490 ELM STREET",
+    "number": "490",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "491 ELM STREET",
+    "number": "491",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "497 ELM STREET",
+    "number": "497",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "501 ELM STREET",
+    "number": "501",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "506 ELM STREET",
+    "number": "506",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "512 ELM STREET",
+    "number": "512",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "517 ELM STREET",
+    "number": "517",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "518 ELM STREET",
+    "number": "518",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "523 ELM STREET",
+    "number": "523",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "528 ELM STREET",
+    "number": "528",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "529 ELM STREET",
+    "number": "529",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "534 ELM STREET",
+    "number": "534",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "535 ELM STREET",
+    "number": "535",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "539 ELM STREET",
+    "number": "539",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "547 ELM STREET",
+    "number": "547",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "555 ELM STREET",
+    "number": "555",
+    "street": "elm st",
+    "streetBase": "elm",
+    "pulled": true
+  },
+  {
+    "address": "396 FIR STREET",
+    "number": "396",
+    "street": "fir st",
+    "streetBase": "fir",
+    "pulled": true
+  },
+  {
+    "address": "405 OAK STREET",
+    "number": "405",
+    "street": "oak st",
+    "streetBase": "oak",
+    "pulled": true
+  },
+  {
+    "address": "427 OAK STREET",
+    "number": "427",
+    "street": "oak st",
+    "streetBase": "oak",
+    "pulled": true
+  },
+  {
+    "address": "441 OAK STREET",
+    "number": "441",
+    "street": "oak st",
+    "streetBase": "oak",
+    "pulled": true
+  },
+  {
+    "address": "442 OAK STREET",
+    "number": "442",
+    "street": "oak st",
+    "streetBase": "oak",
+    "pulled": true
+  },
+  {
+    "address": "277 PINE STREET",
+    "number": "277",
+    "street": "pine st",
+    "streetBase": "pine",
+    "pulled": true
+  },
+  {
+    "address": "278 POPLAR STREET",
+    "number": "278",
+    "street": "poplar st",
+    "streetBase": "poplar",
+    "pulled": true
+  }
+]
