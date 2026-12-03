@@ -139,7 +139,8 @@
 
   .not-found.pulled { background: #FBF6EC; border-color: #E6D2AE; color: var(--lake-deep); }
   .not-found.pulled .result-title { font-size: 18px; margin-bottom: 8px; }
-  #pulled-note { margin-top: 20px; }
+  #pulled-note { margin-top: 4px; }
+  #email-group[hidden], #submit-btn[hidden] { display: none; }
   #pulled-note[hidden] { display: none; }
   .not-found.pulled a { color: var(--lake); font-weight: 700; }
 
@@ -174,9 +175,11 @@
       </div>
       <p id="addr-msg" class="addr-msg" aria-live="polite"></p>
 
-      <label for="email">Email address</label>
-      <p class="field-hint">We'll send the packet here.</p>
-      <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+      <div id="email-group">
+        <label for="email">Email address</label>
+        <p class="field-hint">We'll send the packet here.</p>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
 
       <div class="hp" aria-hidden="true">
         <label for="website">Leave this blank</label>
@@ -273,29 +276,29 @@
     matches = []; active = -1; renderList();
     setMsg("");
     resultEl.innerHTML = "";
-    if (m.pulled) showPulled(m.a); else clearPulled();
-    emailEl.focus();
+    if (m.pulled) showPulled(m.a);
+    else { clearPulled(); emailEl.focus(); }
   }
 
-  // "Already pulled" notice sits above the button; the owner can still
-  // email themselves a copy with "Email My Packet Anyway".
+  // "Already pulled": show the notice with the contact link, and hide the
+  // email box and button so no packet can be sent for that address.
   const pulledNote = document.getElementById("pulled-note");
+  const emailGroup = document.getElementById("email-group");
   function showPulled(address) {
     pulledNote.innerHTML =
       '<p class="result-address">' + escapeHtml(address) + '</p>' +
       '<p class="result-title">A permit has already been pulled for this address</p>' +
-      '<p style="margin:0;">If you need another copy of the application packet, you can still email it to yourself. ' +
-        'Questions? Contact us at <a href="mailto:tahoecedars@tcpud.org">tahoecedars@tcpud.org</a>.</p>';
+      '<p style="margin:0;">Please contact us at ' +
+        '<a href="mailto:tahoecedars@tcpud.org">tahoecedars@tcpud.org</a> with any questions.</p>';
     pulledNote.hidden = false;
-    submitBtn.textContent = buttonLabel();
+    emailGroup.hidden = true;
+    submitBtn.hidden = true;
   }
   function clearPulled() {
     pulledNote.hidden = true;
     pulledNote.innerHTML = "";
-    submitBtn.textContent = buttonLabel();
-  }
-  function buttonLabel() {
-    return pulledNote.hidden ? "Email My Packet" : "Email My Packet Anyway";
+    emailGroup.hidden = false;
+    submitBtn.hidden = false;
   }
 
   // Accepts a typed address if it exactly matches one on the list
@@ -343,7 +346,7 @@
 
   function reset() {
     submitBtn.disabled = false;
-    submitBtn.textContent = buttonLabel();
+    submitBtn.textContent = "Email My Packet";
   }
 
   function showError(html) {
@@ -361,7 +364,7 @@
       addrEl.focus();
       return;
     }
-    if (entry.pulled) showPulled(entry.a);
+    if (entry.pulled) { showPulled(entry.a); return; }
     const address = entry.a;
     if (!email || !emailEl.checkValidity()) {
       showError("Please enter a valid email address.");
@@ -380,7 +383,6 @@
         body: JSON.stringify({
           address: address,
           email: email,
-          anyway: entry.pulled === true,
           website: document.getElementById("website").value
         })
       });

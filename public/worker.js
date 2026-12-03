@@ -5,7 +5,6 @@
 //   POST /api/send  { address, email, website }
 //     -> { sent: true, address, sewer }     packet emailed (sewer: map was attached)
 //     -> { found: true, pulled: true }      permit already pulled; nothing sent
-//                                           (send { ..., anyway: true } to email a copy)
 //     -> { found: false }                   address not in the project list
 //     -> { found: false, ambiguous: true }  more than one match
 //     -> { error: "..." }                   bad email, too many requests, or flow failure
@@ -84,9 +83,8 @@ async function send(request, env) {
   if (hits.length > 1) return json({ found: false, ambiguous: true });
   if (hits.length === 0) return json({ found: false });
   const parcel = hits[0];
-  // Permit already pulled: show the message unless the owner chose
-  // "Email My Packet Anyway". Those copies aren't tracked in the sheet.
-  if (parcel.pulled && !body.anyway) {
+  // Permit already pulled: no packet is sent for these addresses.
+  if (parcel.pulled) {
     return json({ found: true, pulled: true, address: parcel.address });
   }
 
