@@ -139,6 +139,8 @@
 
   .not-found.pulled { background: #FBF6EC; border-color: #E6D2AE; color: var(--lake-deep); }
   .not-found.pulled .result-title { font-size: 18px; margin-bottom: 8px; }
+  #pulled-note { margin-top: 20px; }
+  #pulled-note[hidden] { display: none; }
   .not-found.pulled a { color: var(--lake); font-weight: 700; }
 
   .error-state { background: #FBF1EE; border-color: #E8C7BD; color: var(--error); }
@@ -180,6 +182,8 @@
         <label for="website">Leave this blank</label>
         <input type="text" id="website" tabindex="-1" autocomplete="off">
       </div>
+
+      <div id="pulled-note" class="not-found pulled" role="status" aria-live="polite" hidden></div>
 
       <button type="submit" id="submit-btn">Email My Packet</button>
     </form>
@@ -268,18 +272,30 @@
     chosen = m;
     matches = []; active = -1; renderList();
     setMsg("");
-    if (m.pulled) showPulled(m.a);
-    else { resultEl.innerHTML = ""; emailEl.focus(); }
+    resultEl.innerHTML = "";
+    if (m.pulled) showPulled(m.a); else clearPulled();
+    emailEl.focus();
   }
 
+  // "Already pulled" notice sits above the button; the owner can still
+  // email themselves a copy with "Email My Packet Anyway".
+  const pulledNote = document.getElementById("pulled-note");
   function showPulled(address) {
-    resultEl.innerHTML =
-      '<div class="not-found pulled">' +
-        '<p class="result-address">' + escapeHtml(address) + '</p>' +
-        '<p class="result-title">A permit has already been pulled for this address</p>' +
-        '<p style="margin:0;">Please contact us at ' +
-          '<a href="mailto:tahoecedars@tcpud.org">tahoecedars@tcpud.org</a> with any questions.</p>' +
-      '</div>';
+    pulledNote.innerHTML =
+      '<p class="result-address">' + escapeHtml(address) + '</p>' +
+      '<p class="result-title">A permit has already been pulled for this address</p>' +
+      '<p style="margin:0;">If you need another copy of the application packet, you can still email it to yourself. ' +
+        'Questions? Contact us at <a href="mailto:tahoecedars@tcpud.org">tahoecedars@tcpud.org</a>.</p>';
+    pulledNote.hidden = false;
+    submitBtn.textContent = buttonLabel();
+  }
+  function clearPulled() {
+    pulledNote.hidden = true;
+    pulledNote.innerHTML = "";
+    submitBtn.textContent = buttonLabel();
+  }
+  function buttonLabel() {
+    return pulledNote.hidden ? "Email My Packet" : "Email My Packet Anyway";
   }
 
   // Accepts a typed address if it exactly matches one on the list
@@ -293,6 +309,7 @@
     chosen = null;
     resultEl.innerHTML = "";
     setMsg("");
+    clearPulled();
     matches = search(addrEl.value);
     active = -1;
     renderList();
@@ -326,7 +343,7 @@
 
   function reset() {
     submitBtn.disabled = false;
-    submitBtn.textContent = "Email My Packet";
+    submitBtn.textContent = buttonLabel();
   }
 
   function showError(html) {
@@ -344,7 +361,7 @@
       addrEl.focus();
       return;
     }
-    if (entry.pulled) { showPulled(entry.a); return; }
+    if (entry.pulled) showPulled(entry.a);
     const address = entry.a;
     if (!email || !emailEl.checkValidity()) {
       showError("Please enter a valid email address.");
@@ -363,6 +380,7 @@
         body: JSON.stringify({
           address: address,
           email: email,
+          anyway: entry.pulled === true,
           website: document.getElementById("website").value
         })
       });
@@ -381,12 +399,14 @@
               '<li>Tahoe City Construction Details</li>' +
               '<li>Your Property Map</li>' +
               '<li>Your Property Map with Aerial Imagery</li>' +
+              (data.sewer ? '<li>Sanitary Sewer Line Map</li>' : '') +
             '</ul>' +
             '<p class="status-note">Don\'t see it in a few minutes? Check your spam or junk folder. ' +
               'These documents are for applying only. They are not an issued permit.</p>' +
           '</div>';
         form.reset();
         chosen = null;
+        clearPulled();
       } else if (data.error === "bad_email") {
         showError("Please enter a valid email address.");
       } else if (data.error === "too_many") {
