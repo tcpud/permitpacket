@@ -97,6 +97,9 @@ async function send(request, env) {
     mapAttachmentName: customerFilename(parcel.mapFile),
     imageryMapFileName: parcel.imageryMapFile,
     imageryMapAttachmentName: customerFilename(parcel.imageryMapFile),
+    // Expected sewer map name, e.g. "7TH_7149_SSL.pdf". The flow attaches it
+    // only if that file exists in the Maps folder (names aren't case sensitive).
+    sewerMapFileName: sewerMapName(parcel.address),
     appVersion: env.APP_VERSION || "",
     requestedAt: new Date().toISOString(),
   };
@@ -135,6 +138,12 @@ async function allowed(env, key) {
   } catch {
     return true;
   }
+}
+
+// "7149 7TH AVENUE" -> "7TH_7149_SSL.pdf", "269 ELM STREET" -> "ELM_269_SSL.pdf"
+export function sewerMapName(address) {
+  const [number, street] = String(address).trim().split(/\s+/);
+  return number && street ? `${street}_${number}_SSL.pdf` : "";
 }
 
 // Removes the word "Permit" from the stored file name so customers don't
