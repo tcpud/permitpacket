@@ -1,96 +1,154 @@
-// Tahoe Cedars permit packet email Worker
+// Tahoe Cedars permit packet and permit status Worker
 //
 // Routes
-//   GET  /api/addresses  list of project address names for the dropdown
-//   POST /api/send  { address, email, website }
-//     -> { sent: true, address }            packet emailed
-//     -> { found: true, pulled: true }      permit already pulled; nothing sent
-//     -> { found: false }                   address not in the project list
-//     -> { found: false, ambiguous: true }  more than one match
-//     -> { error: "..." }                   bad email, too many requests, or flow failure
+//   GET  /api/addresses  [[address, phase], ...] for the dropdown (no APNs or file names)
+//   POST /api/check  { address }
+//     -> { mode: "form", address, token }          Phase 1, no application yet: show the email form
+//     -> { mode: "status", address, status, dateReceived }   Phase 1, application on file
+//     -> { mode: "notyet", address, phase }        Phase 2 and later: permits not available yet
+//     -> { mode: "contact", address }              Phase 1 but no maps on file for it
+//     -> { found: false }                          address not in the project
+//     -> { error: "..." }                          too many requests or the status flow failed
+//   POST /api/send  { address, email, token, website }
+//     -> { sent: true, address, sewer }            packet emailed (sewer: sewer map attached)
+//     -> { error: "recheck" }                      token missing or expired: run /api/check again
+//     -> { error: "..." }                          bad email, too many requests, or flow failure
 // Everything else is served from /public.
 //
-// The Worker matches the address, then hands the request to a Power Automate
-// flow (FLOW_URL secret). The flow emails the packet and map from
-// tahoecedars@tcpud.org, then updates the tracking sheet.
+// Two Power Automate flows, both as Worker secrets:
+//   STATUS_FLOW_URL  the existing permit status flow (reads the All Phases sheet)
+//   FLOW_URL         the packet flow (emails the packet, then updates the tracking tab)
 
 import parcels from "./parcels.json";
-import { normalizeNumber, normalizeStreet, addrKey } from "./normalize.js";
+import { addrKey } from "./normalize.js";
 
-// Address names only (no APNs or file names) for the dropdown picker.
-// [address, 1] means a permit has already been pulled for that address.
+const EMAIL_RE = /^[^\s@<>(),;:"\[\]]+@[^\s@<>(),;:"\[\]]+\.[A-Za-z]{2,}$/;
+const TOKEN_MINUTES = 30;
+
+const phaseOf = (p) => String(p.phase || "1");
+const byKey = new Map();
+for (const p of parcels) {
+  const k = addrKey(p.address);
+  byKey.set(k, byKey.has(k) ? null : p); // null marks a duplicate address
+}
+
 const ADDRESS_LIST = JSON.stringify(
   parcels
-    .map((p) => (p.pulled ? [p.address, 1] : [p.address, 0]))
+    .map((p) => [p.address, Number(phaseOf(p)) || 0])
     .sort((a, b) => addrKey(a[0]).localeCompare(addrKey(b[0]), "en", { numeric: true }))
 );
 
-const EMAIL_RE = /^[^\s@<>(),;:"\[\]]+@[^\s@<>(),;:"\[\]]+\.[A-Za-z]{2,}$/;
-
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/api/send" && request.method === "POST") {
-      return send(request, env);
-    }
     if (url.pathname === "/api/addresses" && request.method === "GET") {
       return new Response(ADDRESS_LIST, {
         headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300" },
       });
     }
+    if (url.pathname === "/api/check" && request.method === "POST") return check(request, env);
+    if (url.pathname === "/api/send" && request.method === "POST") return send(request, env);
     return env.ASSETS.fetch(request);
   },
 };
 
-function findParcel(streetNumber, streetName) {
-  const number = normalizeNumber(streetNumber);
-  const street = normalizeStreet(streetName);
-  if (!number || !street.full) return { hits: [] };
-  const sameNumber = parcels.filter((p) => p.number === number);
-  // Exact street match first ("9th Ave"), then without suffix ("9th").
-  let hits = sameNumber.filter((p) => p.street === street.full);
-  if (!hits.length) hits = sameNumber.filter((p) => p.streetBase === street.base);
-  return { hits };
+function lookup(address) {
+  const k = addrKey(address);
+  if (!byKey.has(k)) return { found: false };
+  const parcel = byKey.get(k);
+  return parcel ? { found: true, parcel } : { found: false, ambiguous: true };
 }
 
-async function send(request, env) {
-  let body;
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: "bad_request" }, 400);
+// ---- Check: decide between the email form, status, or "not yet" ----
+async function check(request, env) {
+  const body = await request.json().catch(() => null);
+  if (!body) return json({ error: "bad_request" }, 400);
+
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  if (!(await allowed(env, "check:" + ip, env.CHECK_LIMITER))) return json({ error: "too_many" }, 429);
+
+  const { found, parcel, ambiguous } = lookup(body.address);
+  if (!found) return json({ found: false, ambiguous: !!ambiguous });
+
+  const phase = phaseOf(parcel);
+  if (phase !== "1") return json({ mode: "notyet", address: parcel.address, phase });
+
+  // Phase 1: ask the status flow whether an application is already on file.
+  const status = await getStatus(env, parcel);
+  if (status.error) return json({ error: "status_unavailable" }, 503);
+
+  if (status.onFile) {
+    return json({
+      mode: "status",
+      address: parcel.address,
+      status: status.status,
+      dateReceived: status.dateReceived || "",
+    });
   }
+  if (!parcel.mapFile || !parcel.imageryMapFile) {
+    console.error(`No maps on file for ${parcel.address}`);
+    return json({ mode: "contact", address: parcel.address });
+  }
+  return json({ mode: "form", address: parcel.address, token: await makeToken(env, parcel.address) });
+}
+
+async function getStatus(env, parcel) {
+  if (!env.STATUS_FLOW_URL) {
+    console.error("STATUS_FLOW_URL secret is not set");
+    return { error: true };
+  }
+  const [streetNumber, ...rest] = parcel.address.trim().split(/\s+/);
+  let res;
+  try {
+    res = await fetch(cleanUrl(env.STATUS_FLOW_URL), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ streetNumber, streetName: rest.join(" ") }),
+    });
+  } catch (err) {
+    console.error(`Status flow call failed for ${parcel.address}: ${err}`);
+    return { error: true };
+  }
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => "")).slice(0, 500);
+    console.error(`Status flow returned ${res.status} for ${parcel.address}: ${detail}`);
+    return { error: true };
+  }
+  const data = await res.json().catch(() => ({}));
+  const text = String(data.status || "").trim();
+  // "No application on file yet" (or no record) means they can still get a packet.
+  const onFile = data.found === true && text !== "" && !/no application/i.test(text);
+  return { onFile, status: text, dateReceived: data.dateReceived };
+}
+
+// ---- Send: email the packet (only right after a "form" check) ----
+async function send(request, env) {
+  const body = await request.json().catch(() => null);
+  if (!body) return json({ error: "bad_request" }, 400);
 
   // Hidden form field that people never fill in. Bots usually do.
   if (body.website) return json({ sent: true, address: "" });
 
   const email = String(body.email || "").trim();
-  if (!EMAIL_RE.test(email) || email.length > 254) {
-    return json({ error: "bad_email" }, 400);
-  }
+  if (!EMAIL_RE.test(email) || email.length > 254) return json({ error: "bad_email" }, 400);
 
-  // Limit repeat requests per visitor and per email address.
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   if (!(await allowed(env, "ip:" + ip)) || !(await allowed(env, "email:" + email.toLowerCase()))) {
     return json({ error: "too_many" }, 429);
   }
 
-  // The page sends the address picked from the dropdown. Older requests
-  // with separate street number and name still work.
-  const { hits } = body.address
-    ? { hits: parcels.filter((p) => addrKey(p.address) === addrKey(body.address)) }
-    : findParcel(body.streetNumber, body.streetName);
-  if (hits.length > 1) return json({ found: false, ambiguous: true });
-  if (hits.length === 0) return json({ found: false });
-  const parcel = hits[0];
-  if (parcel.pulled) return json({ found: true, pulled: true, address: parcel.address });
+  const { found, parcel, ambiguous } = lookup(body.address);
+  if (!found) return json({ found: false, ambiguous: !!ambiguous });
 
-  if (!(await allowed(env, "apn:" + parcel.apn))) {
+  // The token from /api/check proves this address was just cleared for a packet.
+  if (!(await validToken(env, parcel.address, body.token))) return json({ error: "recheck" }, 409);
+
+  if (!(await allowed(env, "parcel:" + (parcel.apn || parcel.address)))) {
     return json({ error: "too_many" }, 429);
   }
 
   const payload = {
-    apn: parcel.apn,
+    apn: parcel.apn || "",
     address: parcel.address,
     email,
     mapFileName: parcel.mapFile,
@@ -101,6 +159,9 @@ async function send(request, env) {
     // only if that file exists in the Maps folder (names aren't case sensitive).
     sewerMapFileName: sewerMapName(parcel.address),
     appVersion: env.APP_VERSION || "",
+    // The flow skips the tracking sheet when this is true. Addresses without
+    // an APN on file can't be matched to a row, so they skip it too.
+    permitPulled: !parcel.apn,
     requestedAt: new Date().toISOString(),
   };
 
@@ -111,29 +172,56 @@ async function send(request, env) {
 
   let res;
   try {
-    res = await fetch(env.FLOW_URL.trim().replace(/^["']|["']$/g, ""), {
+    res = await fetch(cleanUrl(env.FLOW_URL), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
   } catch (err) {
-    console.error(`Flow call failed for ${parcel.apn}: ${err}`);
+    console.error(`Flow call failed for ${parcel.address}: ${err}`);
     return json({ error: "unavailable" }, 503);
   }
   if (!res.ok) {
     const detail = (await res.text().catch(() => "")).slice(0, 500);
-    console.error(`Flow returned ${res.status} for ${parcel.apn}: ${detail}`);
+    console.error(`Flow returned ${res.status} for ${parcel.address}: ${detail}`);
     return json({ error: "unavailable" }, 503);
   }
 
-  return json({ sent: true, address: parcel.address });
+  const result = await res.json().catch(() => ({}));
+  const sewer = result.sewer === true || result.sewer === "true";
+  return json({ sent: true, address: parcel.address, sewer });
+}
+
+// ---- Short-lived token tying a send to a recent check ----
+// Signed with the packet flow URL, which is already a secret, so no extra setup.
+async function sign(env, text) {
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(env.FLOW_URL || "dev-key"),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text));
+  return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/[+/=]/g, (c) => ({ "+": "-", "/": "_", "=": "" }[c]));
+}
+async function makeToken(env, address) {
+  const expires = Date.now() + TOKEN_MINUTES * 60 * 1000;
+  return `${expires}.${await sign(env, `${addrKey(address)}|${expires}`)}`;
+}
+async function validToken(env, address, token) {
+  const [expires, sig] = String(token || "").split(".");
+  if (!expires || !sig || Number(expires) < Date.now()) return false;
+  return sig === (await sign(env, `${addrKey(address)}|${expires}`));
+}
+
+// ---- Helpers ----
+function cleanUrl(u) {
+  return String(u).trim().replace(/^["']|["']$/g, "");
 }
 
 // Uses the Workers rate limiting binding if configured (wrangler.jsonc).
-async function allowed(env, key) {
-  if (!env.RATE_LIMITER) return true;
+async function allowed(env, key, limiter = env.RATE_LIMITER) {
+  if (!limiter) return true;
   try {
-    const { success } = await env.RATE_LIMITER.limit({ key });
+    const { success } = await limiter.limit({ key });
     return success;
   } catch {
     return true;
@@ -148,7 +236,6 @@ export function sewerMapName(address) {
 
 // Removes the word "Permit" from the stored file name so customers don't
 // mistake the map for an issued permit.
-// "Ph1_Permit_7TH AVE 7024.pdf" -> "Ph1_7TH AVE 7024.pdf"
 export function customerFilename(stored) {
   const name = String(stored).split("/").pop();
   const dot = name.lastIndexOf(".");
