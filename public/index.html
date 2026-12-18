@@ -137,12 +137,41 @@
     font-size: 15px; color: var(--granite);
   }
 
-  .not-found.pulled { background: #FBF6EC; border-color: #E6D2AE; color: var(--lake-deep); }
-  .not-found.pulled .result-title { font-size: 18px; margin-bottom: 8px; }
-  #pulled-note { margin-top: 4px; }
-  #email-group[hidden], #submit-btn[hidden] { display: none; }
-  #pulled-note[hidden] { display: none; }
-  .not-found.pulled a { color: var(--lake); font-weight: 700; }
+  .not-found.notyet { background: #FBF6EC; border-color: #E6D2AE; color: var(--lake-deep); }
+  .not-found.notyet .result-title { font-size: 18px; margin-bottom: 8px; }
+  .not-found.notyet a { color: var(--lake); font-weight: 700; }
+  #email-group[hidden], #submit-btn[hidden], #addr-view[hidden] { display: none; }
+
+  /* What the picked address shows, right under the address box */
+  #addr-view { margin: 4px 0 18px; }
+  #addr-view.result-panel { border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  #addr-view.form-intro { margin-bottom: 16px; }
+  .intro-text { margin: 0; font-size: 15px; color: var(--granite); }
+  .status-label { margin: 0 0 4px; font-size: 15px; color: var(--granite); }
+
+  /* Permit status timeline (same as the status lookup tool) */
+  .timeline { display: flex; width: 100%; margin: 12px 0 14px; }
+  .timeline-step { flex: 1; position: relative; text-align: center; min-width: 0; }
+  .timeline-line {
+    position: absolute; top: 15px; left: -50%; width: 100%; height: 3px;
+    background: var(--line); z-index: 0;
+  }
+  .timeline-step:first-child .timeline-line { display: none; }
+  .timeline-step.complete .timeline-line { background: var(--moss); }
+  .timeline-circle {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--white);
+    border: 2px solid var(--line); margin: 0 auto; display: flex; align-items: center;
+    justify-content: center; font-size: 15px; font-weight: 800; color: var(--line);
+    position: relative; z-index: 1;
+  }
+  .timeline-step.complete .timeline-circle { background: var(--moss); border-color: var(--moss); color: var(--white); }
+  .timeline-step.current .timeline-circle { background: var(--lake); border-color: var(--lake); color: var(--white); }
+  .timeline-label { font-size: 11px; line-height: 1.3; margin-top: 6px; color: var(--granite); padding: 0 2px; }
+  .timeline-step.complete .timeline-label,
+  .timeline-step.current .timeline-label { color: var(--lake-deep); font-weight: 700; }
+  .result-status { font-size: 20px; font-weight: 800; margin: 0 0 6px; color: var(--lake-deep); }
+  .result-date { font-size: 14px; color: var(--granite); margin: 0 0 12px; }
+  .result-date span { font-variant-numeric: tabular-nums; }
 
   .error-state { background: #FBF1EE; border-color: #E8C7BD; color: var(--error); }
 
@@ -157,8 +186,8 @@
 
 <header>
   <div class="eyebrow">Tahoe City Public Utility District &middot; Tahoe Cedars Project</div>
-  <h1>Get Your Permit Application Packet</h1>
-  <p class="subtitle">Choose your service address and enter your email. We'll email you the application packet and the maps for your property.</p>
+  <h1>Service Relocation Permits</h1>
+  <p class="subtitle">Choose your service address to get your permit application packet or check the status of your permit.</p>
 </header>
 
 <p class="notice">This tool is currently available for <strong>Phase 1</strong> customers only.</p>
@@ -175,7 +204,9 @@
       </div>
       <p id="addr-msg" class="addr-msg" aria-live="polite"></p>
 
-      <div id="email-group">
+      <div id="addr-view" role="status" aria-live="polite" hidden></div>
+
+      <div id="email-group" hidden>
         <label for="email">Email address</label>
         <p class="field-hint">We'll send the packet here.</p>
         <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
@@ -186,9 +217,7 @@
         <input type="text" id="website" tabindex="-1" autocomplete="off">
       </div>
 
-      <div id="pulled-note" class="not-found pulled" role="status" aria-live="polite" hidden></div>
-
-      <button type="submit" id="submit-btn">Email My Packet</button>
+      <button type="submit" id="submit-btn" hidden>Email My Packet</button>
     </form>
 
     <div id="result" role="status" aria-live="polite"></div>
@@ -234,8 +263,8 @@
   let chosen = null;    // address entry picked from the list
 
   fetch("/api/addresses").then(function (r) { return r.json(); }).then(function (d) {
-    // Each item is [address, 1 if a permit has already been pulled]
-    addresses = d.map(function (x) { return { a: x[0], k: addrKey(x[0]), pulled: x[1] === 1 }; });
+    // Each item is [address, phase]
+    addresses = d.map(function (x) { return { a: x[0], k: addrKey(x[0]), phase: x[1] }; });
   }).catch(function () {});
 
   function search(q) {
@@ -275,30 +304,7 @@
     chosen = m;
     matches = []; active = -1; renderList();
     setMsg("");
-    resultEl.innerHTML = "";
-    if (m.pulled) showPulled(m.a);
-    else { clearPulled(); emailEl.focus(); }
-  }
-
-  // "Already pulled": show the notice with the contact link, and hide the
-  // email box and button so no packet can be sent for that address.
-  const pulledNote = document.getElementById("pulled-note");
-  const emailGroup = document.getElementById("email-group");
-  function showPulled(address) {
-    pulledNote.innerHTML =
-      '<p class="result-address">' + escapeHtml(address) + '</p>' +
-      '<p class="result-title">A permit has already been pulled for this address</p>' +
-      '<p style="margin:0;">Please contact us at ' +
-        '<a href="mailto:tahoecedars@tcpud.org">tahoecedars@tcpud.org</a> with any questions.</p>';
-    pulledNote.hidden = false;
-    emailGroup.hidden = true;
-    submitBtn.hidden = true;
-  }
-  function clearPulled() {
-    pulledNote.hidden = true;
-    pulledNote.innerHTML = "";
-    emailGroup.hidden = false;
-    submitBtn.hidden = false;
+    runCheck(m);
   }
 
   // Accepts a typed address if it exactly matches one on the list
@@ -310,9 +316,8 @@
 
   addrEl.addEventListener("input", function () {
     chosen = null;
-    resultEl.innerHTML = "";
+    clearView();
     setMsg("");
-    clearPulled();
     matches = search(addrEl.value);
     active = -1;
     renderList();
@@ -335,15 +340,159 @@
   addrEl.addEventListener("blur", function () {
     setTimeout(function () {
       const typed = addrEl.value.trim();
-      if (typed && !resolveTyped() && !search(typed).length) {
-        setMsg("We couldn't find that address. Try just the house number and street (for example \"7025 7th\"). " +
-          "If it still doesn't appear, it may be outside the current project area.", true);
+      const entry = resolveTyped();
+      if (entry && (!state || state.k !== entry.k)) {
+        chosen = entry; runCheck(entry);          // typed an exact address without picking it
+      } else if (typed && !entry && !search(typed).length) {
+        setMsg(NOT_FOUND_MSG, true);
       }
       matches = []; renderList();
     }, 150);
   });
   // ---- end address picker ----
 
+  // ---- What the address shows: email form, permit status, or "not yet" ----
+  const view = document.getElementById("addr-view");
+  const emailGroup = document.getElementById("email-group");
+  let state = null;       // { k, mode, token } for the address last checked
+  let checkSeq = 0;
+
+  const CONTACT_HTML = '<a href="mailto:tahoecedars@tcpud.org">tahoecedars@tcpud.org</a>';
+  const NOT_FOUND_MSG =
+    "We couldn't find that address. This tool is currently available for Phase 1 customers only. " +
+    "If you're a Phase 1 customer, try just the house number and street (for example \"7025 7th\"), " +
+    "or email tahoecedars@tcpud.org.";
+
+  function showForm(show) {
+    emailGroup.hidden = !show;
+    submitBtn.hidden = !show;
+  }
+
+  function clearView() {
+    state = null;
+    checkSeq++;
+    view.hidden = true;
+    view.className = "";
+    view.innerHTML = "";
+    resultEl.innerHTML = "";
+    showForm(false);
+  }
+
+  function showView(cls, html) {
+    view.className = cls;
+    view.innerHTML = html;
+    view.hidden = false;
+  }
+
+  async function runCheck(entry) {
+    clearView();
+    const seq = checkSeq;
+    showView("checking", '<p class="loading">Checking your address...</p>');
+    let data = {};
+    try {
+      const res = await fetch("/api/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ address: entry.a })
+      });
+      data = await res.json().catch(function () { return {}; });
+    } catch (err) {
+      data = { error: "network" };
+    }
+    if (seq !== checkSeq) return;         // a newer address was picked meanwhile
+
+    if (data.mode === "form") {
+      state = { k: entry.k, mode: "form", token: data.token };
+      showView("form-intro",
+        '<p class="result-address">' + escapeHtml(entry.a) + '</p>' +
+        '<p class="intro-text">No application is on file for this address yet. ' +
+        'Enter your email and we\'ll send you the permit application packet and the maps for your property.</p>');
+      showForm(true);
+      emailEl.focus();
+    } else if (data.mode === "status") {
+      state = { k: entry.k, mode: "status" };
+      showView("result-panel", statusHtml(entry.a, data.status, data.dateReceived));
+    } else if (data.mode === "notyet") {
+      state = { k: entry.k, mode: "notyet" };
+      showView("not-found notyet",
+        '<p class="result-address">' + escapeHtml(entry.a) + '</p>' +
+        '<p class="result-title">Phase ' + escapeHtml(String(data.phase)) + ' permits aren\'t available yet</p>' +
+        '<p style="margin:0;">Permit applications are currently open for Phase 1 only. ' +
+        'Questions? Contact us at ' + CONTACT_HTML + '.</p>');
+    } else if (data.mode === "contact") {
+      state = { k: entry.k, mode: "contact" };
+      showView("not-found notyet",
+        '<p class="result-address">' + escapeHtml(entry.a) + '</p>' +
+        '<p class="result-title">Please contact us for your permit packet</p>' +
+        '<p style="margin:0;">Email ' + CONTACT_HTML + ' and we\'ll send it to you.</p>');
+    } else if (data.found === false) {
+      view.hidden = true;
+      setMsg(data.ambiguous
+        ? "We found more than one property matching that address. Please contact TCPUD."
+        : NOT_FOUND_MSG, true);
+    } else if (data.error === "too_many") {
+      showView("error-state", "Too many lookups. Please wait a minute and try again.");
+    } else {
+      showView("error-state", 'We couldn\'t check that address right now. Please try again shortly, or email ' +
+        CONTACT_HTML + '.');
+    }
+  }
+
+  // ---- Permit status (same steps and notes as the status lookup tool) ----
+  const TIMELINE_STEPS = ["Received", "In Review", "Approved", "Issued"];
+  const TIMELINE_KEYS = ["received", "in review", "approved", "issued"];
+  const IN_REVIEW_NOTE =
+    "TCPUD staff are currently reviewing your permit and will contact you if any " +
+    "additional information is needed. Current estimated permit review time is two weeks.";
+  const APPROVED_NOTE_HTML = "Please contact us to coordinate permit pickup: " + CONTACT_HTML;
+
+  function getStepIndex(statusText) {
+    const s = (statusText || "").toLowerCase();
+    let idx = -1;
+    for (let i = 0; i < TIMELINE_KEYS.length; i++) {
+      if (s.indexOf(TIMELINE_KEYS[i]) !== -1) idx = i;
+    }
+    return idx;
+  }
+
+  function buildTimeline(currentIndex) {
+    let html = '<div class="timeline" aria-hidden="true">';
+    TIMELINE_STEPS.forEach(function (label, i) {
+      let cls = "timeline-step";
+      let mark = "";
+      if (i < currentIndex) { cls += " complete"; mark = "&#10003;"; }
+      else if (i === currentIndex) { cls += " current"; mark = "&#10003;"; }
+      html += '<div class="' + cls + '"><div class="timeline-line"></div>' +
+        '<div class="timeline-circle">' + mark + '</div>' +
+        '<div class="timeline-label">' + escapeHtml(label) + '</div></div>';
+    });
+    return html + '</div>';
+  }
+
+  function formatDate(dateStr) {
+    if (!dateStr) return "";
+    // "2026-08-20" is read as a local date, so it doesn't show as the 19th in Pacific time
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr).trim());
+    const d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(dateStr);
+    if (isNaN(d.getTime())) return escapeHtml(dateStr);
+    return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  }
+
+  function statusHtml(address, status, dateReceived) {
+    const idx = getStepIndex(status);
+    const s = (status || "").toLowerCase();
+    let note = "";
+    if (s.indexOf("in review") !== -1) note = '<p class="status-note">' + escapeHtml(IN_REVIEW_NOTE) + '</p>';
+    else if (s.indexOf("approved") !== -1) note = '<p class="status-note">' + APPROVED_NOTE_HTML + '</p>';
+    return '<p class="result-address">' + escapeHtml(address) + '</p>' +
+      '<p class="status-label">Your permit application is on file</p>' +
+      (idx >= 0 ? buildTimeline(idx) : "") +
+      '<p class="result-status">' + escapeHtml(status || "Status unavailable") + '</p>' +
+      (dateReceived ? '<p class="result-date">Received: <span>' + formatDate(dateReceived) + '</span></p>' : '') +
+      note;
+  }
+
+  // ---- Sending the packet ----
   function reset() {
     submitBtn.disabled = false;
     submitBtn.textContent = "Email My Packet";
@@ -353,10 +502,30 @@
     resultEl.innerHTML = '<div class="error-state">' + html + '</div>';
   }
 
+  async function sendPacket(entry, email, retried) {
+    const res = await fetch("/api/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        address: entry.a,
+        email: email,
+        token: state && state.token,
+        website: document.getElementById("website").value
+      })
+    });
+    const data = await res.json().catch(function () { return {}; });
+    // The form was open a long time: check the address again, then retry once.
+    if (data.error === "recheck" && !retried) {
+      await runCheck(entry);
+      if (state && state.mode === "form") return sendPacket(entry, email, true);
+      return { handled: true };
+    }
+    return data;
+  }
+
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     const entry = resolveTyped();
-    const email = emailEl.value.trim();
     if (!entry) {
       setMsg(addrEl.value.trim()
         ? "Please pick your address from the list."
@@ -364,8 +533,10 @@
       addrEl.focus();
       return;
     }
-    if (entry.pulled) { showPulled(entry.a); return; }
-    const address = entry.a;
+    if (!state || state.k !== entry.k) { chosen = entry; await runCheck(entry); return; }
+    if (state.mode !== "form") return;
+
+    const email = emailEl.value.trim();
     if (!email || !emailEl.checkValidity()) {
       showError("Please enter a valid email address.");
       emailEl.focus();
@@ -377,24 +548,20 @@
     resultEl.innerHTML = '<p class="loading">Sending your packet. This can take up to 30 seconds...</p>';
 
     try {
-      const res = await fetch("/api/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          address: address,
-          email: email,
-          website: document.getElementById("website").value
-        })
-      });
-      const data = await res.json().catch(function () { return {}; });
-
-      if (data.sent) {
+      const data = await sendPacket(entry, email, false);
+      if (data.handled) {
+        resultEl.innerHTML = "";
+      } else if (data.sent) {
+        const sentTo = email;
+        form.reset();
+        chosen = null;
+        clearView();
         resultEl.innerHTML =
           '<div class="result-panel">' +
             (data.address ? '<p class="result-address">' + escapeHtml(data.address) + '</p>' : '') +
             '<p class="result-title">Your packet is on its way</p>' +
             '<p style="margin:0;color:var(--granite);font-size:15px;">We emailed these to <strong>' +
-              escapeHtml(email) + '</strong> from tahoecedars@tcpud.org:</p>' +
+              escapeHtml(sentTo) + '</strong> from tahoecedars@tcpud.org:</p>' +
             '<ul class="sent-list">' +
               '<li>Application Form TC2.1</li>' +
               '<li>Permit Guidance</li>' +
@@ -406,26 +573,12 @@
             '<p class="status-note">Don\'t see it in a few minutes? Check your spam or junk folder. ' +
               'These documents are for applying only. They are not an issued permit.</p>' +
           '</div>';
-        form.reset();
-        chosen = null;
-        clearPulled();
       } else if (data.error === "bad_email") {
         showError("Please enter a valid email address.");
       } else if (data.error === "too_many") {
         showError("Too many requests. Please wait a minute and try again.");
-      } else if (data.error) {
-        showError('We couldn\'t send your packet right now. Please try again shortly, or email ' +
-          '<a href="mailto:tahoecedars@tcpud.org">tahoecedars@tcpud.org</a>.');
-      } else if (data.pulled) {
-        showPulled(data.address || address);
-      } else if (data.ambiguous) {
-        resultEl.innerHTML =
-          '<div class="not-found">We found more than one property matching that address. ' +
-          'Please contact TCPUD so we can send you the right documents.</div>';
       } else {
-        resultEl.innerHTML =
-          '<div class="not-found">We couldn\'t find that address in the project area. ' +
-          'Double-check the spelling, or contact TCPUD if you believe this is an error.</div>';
+        showError('We couldn\'t send your packet right now. Please try again shortly, or email ' + CONTACT_HTML + '.');
       }
     } catch (err) {
       showError("Something went wrong. Please try again in a moment.");
