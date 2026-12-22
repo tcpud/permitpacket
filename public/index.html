@@ -79,6 +79,10 @@
   html.embedded .subtitle { font-size: 15px; }
   html.embedded .card { box-shadow: none; }
   html.embedded .eyebrow { display: none; }
+  /* The Hub page has its own heading and intro, so skip ours and line up on the left */
+  html.embedded header, html.embedded footer { display: none; }
+  html.embedded body { align-items: flex-start; padding: 2px 2px 8px; }
+  html.embedded .card { padding: 20px 20px; }
   @media (max-width: 480px) {
     html.embedded body { padding: 4px 4px 12px; }
     html.embedded header { margin-bottom: 12px; }
@@ -422,10 +426,10 @@
   let checkSeq = 0;
 
   // ---- Related pages on the Tahoe Cedars Hub site ----
-  // Placeholders: replace "#" with each page's full URL when it's built.
+  // Full page URLs. Use "#" for a page that isn't ready yet.
   const RELATED_LINKS = {
-    "link-relocations": "#",
-    "link-financial": "#"
+    "link-relocations": "https://tahoecedars-tcpud.hub.arcgis.com/pages/customer-service-relocations",
+    "link-financial": "https://tahoecedars-tcpud.hub.arcgis.com/pages/financial-assistance"
   };
   const related = document.getElementById("related");
   Object.keys(RELATED_LINKS).forEach(function (id) {
